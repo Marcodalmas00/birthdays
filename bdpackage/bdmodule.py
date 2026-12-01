@@ -1,33 +1,28 @@
-"""Read birthday data from CSV and look up people by name."""
+"""Keep the original birthday functions backed by BirthdayRegistry."""
 
-import csv
-from pathlib import Path
-
-
-CSV_PATH = Path(__file__).resolve().parent.parent / "birthdays.csv"
+from bdpackage.registry import BirthdayRegistry
 
 
 def get_birthdays():
     """Map full names to birthdays using the CSV file."""
-    with CSV_PATH.open(newline="", encoding="utf-8") as csv_file:
-        reader = csv.DictReader(csv_file)
-        return {row["Name"]: row["Birthday"] for row in reader}
+    return BirthdayRegistry().get_birthdays()
 
 
 def print_birthdays():
     """Print the names whose birthdays are available."""
+    registry = BirthdayRegistry()
     print(
         "Welcome to the birthday dictionary. "
         "We know the birthdays of these people:"
     )
-    for name in get_birthdays():
+    for name in registry.get_names():
         print(name)
 
 
 def return_birthday(name):
     """Print the birthday of a person, or say when it is unknown."""
-    birthdays = get_birthdays()
-    if name in birthdays:
-        print(f"{name}'s birthday is {birthdays[name]}.")
+    person = BirthdayRegistry().find_person(name)
+    if person is not None:
+        print(person)
     else:
         print(f"Sadly, we don't have {name}'s birthday.")
