@@ -3,19 +3,15 @@
 
 import argparse
 
-from bdpackage.bdmodule import get_birthdays, return_birthday, print_birthdays
+from bdpackage.registry import BirthdayRegistry
 
 
 def main():
-    # print(print_birthdays())
     """Parse a name and print its birthday when available."""
-    birthdays = get_birthdays()
-    firstnames = list(
-        dict.fromkeys(name.split(" ", 1)[0] for name in birthdays)
-    )
-    lastnames = list(
-        dict.fromkeys(name.split(" ", 1)[1] for name in birthdays)
-    )
+    registry = BirthdayRegistry()
+    names = registry.get_names()
+    firstnames = list(dict.fromkeys(name.split(" ", 1)[0] for name in names))
+    lastnames = list(dict.fromkeys(name.split(" ", 1)[1] for name in names))
 
     parser = argparse.ArgumentParser(
         description="Find the birthday of a person."
@@ -34,7 +30,12 @@ def main():
     )
 
     args = parser.parse_args()
-    return_birthday(f"{args.firstname} {args.lastname}")
+    name = f"{args.firstname} {args.lastname}"
+    person = registry.find_person(name)
+    if person is not None:
+        print(person)
+    else:
+        print(f"Sadly, we don't have {name}'s birthday.")
 
 
 if __name__ == "__main__":
