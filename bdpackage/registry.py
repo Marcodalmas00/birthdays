@@ -10,11 +10,33 @@ CSV_PATH = Path(__file__).resolve().parent.parent / "birthdays.csv"
 class Person:
 
     def __init__(self, name, birthday):
-        self.name = name
-        self.birthday = birthday
+        self.set_name(name)
+        self.set_birthday(birthday)
+
+    def get_name(self):
+        return self.__name
+
+    def get_birthday(self):
+        return self.__birthday
+
+    def set_name(self, name):
+        self.__name = name
+
+    def set_birthday(self, birthday):
+        self.__birthday = birthday
 
     def __str__(self):
-        return f"{self.name}'s birthday is {self.birthday}."
+        return f"{self.get_name()}'s birthday is {self.get_birthday()}."
+
+
+class VIPContact(Person):
+
+    def __init__(self, name, birthday, notes):
+        super().__init__(name, birthday)
+        self.notes = notes
+
+    def __str__(self):
+        return f"{super().__str__()} | Notes: {self.notes}"
 
 
 class BirthdayRegistry:
@@ -38,7 +60,8 @@ class BirthdayRegistry:
 
     def get_birthdays(self):
         return {
-            name: person.birthday for name, person in self.people.items()
+            name: person.get_birthday()
+            for name, person in self.people.items()
         }
 
     def find_person(self, name):
