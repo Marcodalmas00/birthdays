@@ -3,12 +3,12 @@
 
 import argparse
 
-from bdpackage.registry import BirthdayRegistry
+from bdpackage.registry import CSV_PATH, BirthdayRegistry
 
 
 def main():
     """Parse a name and print its birthday when available."""
-    registry = BirthdayRegistry()
+    registry = BirthdayRegistry.from_csv(CSV_PATH)
     names = registry.get_names()
     firstnames = list(dict.fromkeys(name.split(" ", 1)[0] for name in names))
     lastnames = list(dict.fromkeys(name.split(" ", 1)[1] for name in names))

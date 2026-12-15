@@ -1,6 +1,6 @@
 # Birthday lookup
 
-Look up a person's birthday using the data in `birthdays.csv`. The CSV has two columns: `Name` and `Birthday`.
+Look up a person's birthday using `birthdays.csv`. The CSV has `Name` and `Birthday` columns and an optional `Notes` column for VIP contacts.
 
 Run the program with both required options:
 
