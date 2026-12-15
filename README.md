@@ -18,6 +18,15 @@ Use `python3 main.py --help` to see the available first and last names. The name
 
 `bdpackage/write_dict.py` contains the original hard-coded dictionary and was run once to create `birthdays.csv`. The lookup code reads the CSV; it does not import the dictionary from that script. To change the available birthdays, edit `birthdays.csv`.
 
+## Tests
+
+The unit tests cover contact creation, name and date validation, and CSV loading.
+Run them from the project root with Python's built-in `unittest` module.
+
+```bash
+python3 -m unittest -v tests/test_registry.py
+```
+
 ## Credits
 
 The original birthday example comes from [Practice Python](https://www.practicepython.org/) by Michele Pratusevich and is released under [CC BY](https://www.practicepython.org/about/).
